@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Appointment Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card">
+        <header>
+            <h1>Four Winds Medical Clinic</h1>
+            <p>Book your appointment.</p>
+        </header>
+
+        <section class="booking-step">
+            <label for="datePicker">Select Date</label>
+            <input type="date" id="datePicker">
+        </section>
+
+        <section id="step2" class="booking-step hidden">
+            <label>Available Slots</label>
+            <div id="slotContainer" class="slot-grid"></div>
+        </section>
+
+        <section id="formArea" class="booking-step hidden">
+            <label>Patient Information</label>
+            <input type="text" id="userName" placeholder="Full Name" autocomplete="off">
+            <input type="text" id="userPhone" placeholder="Mobile Number" maxlength="12" inputmode="numeric">
+            <p class="helper-text">Enter 10 digits. No symbols or country codes.</p>
+            <button class="btn-primary" onclick="submitBooking()">Confirm Appointment</button>
+        </section>
+
+        <hr>
+
+        <section class="booking-step" style="text-align: center;">
+            <a href="javascript:void(0)" id="toggleCancelLink" onclick="toggleCancelSection()" style="color: var(--primary); font-size: 0.85rem; text-decoration: none; font-weight: 600;">
+                + Cancel an existing appointment
+            </a>
+            <div id="cancelSection" class="collapsible">
+                <div style="margin-top: 15px; text-align: left; border-top: 1px dashed var(--border); padding-top: 15px;">
+                    <label>Appointment ID</label>
+                    <input type="number" id="cancelId" placeholder="">
+                    
+                    <label>Associated Mobile Number</label>
+                    <input type="text" id="cancelPhoneInput" placeholder="" maxlength="12">
+                    
+                    <button class="btn-primary" style="background: #ef4444;" onclick="cancelAppointment()">Verify & Cancel</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="customModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div id="modalIcon" class="modal-icon">✔</div>
+            <h2 id="modalTitle">Confirmed!</h2>
+            <p id="modalMessage"></p>
+            <button class="btn-primary" onclick="closeModal()">Great, thanks!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
